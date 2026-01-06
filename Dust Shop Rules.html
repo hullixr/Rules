@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Discord Server Rules</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    background:#0b0f1a;
+    color:#e5e7eb;
+    font-family: Arial, sans-serif;
+    margin:0;
+}
+.container {
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+h1 { color:#38bdf8; }
+h2 { color:#7dd3fc; }
+button {
+    background:#1e293b;
+    color:#e5e7eb;
+    border:1px solid #334155;
+    padding:8px 14px;
+    cursor:pointer;
+    border-radius:6px;
+}
+button:hover { background:#334155; }
+.section { margin-top:25px; }
+.hidden { display:none; }
+
+.accept-box {
+    margin-top:40px;
+    padding:20px;
+    border:1px solid #334155;
+    border-radius:10px;
+    background:#020617;
+    text-align:center;
+}
+.accepted {
+    color:#22c55e;
+    font-weight:bold;
+}
+footer {
+    margin-top:50px;
+    font-size:12px;
+    color:#94a3b8;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>📜 Discord Server Rules</h1>
+    <div>
+        <button onclick="setLang('en')">🇬🇧 English</button>
+        <button onclick="setLang('br')">🇧🇷 Português</button>
+    </div>
+</header>
+
+<!-- EN -->
+<div id="en">
+    <div class="section"><h2>1. General</h2>
+    <p>By joining this server, you agree to these rules. They apply to all members. Staff may modify them at any time.</p></div>
+
+    <div class="section"><h2>2. Behavior</h2>
+    <p>Respect all users. Harassment, hate speech, spam, trolling, flooding and abuse of voice/text channels are prohibited.</p></div>
+
+    <div class="section"><h2>3. Content</h2>
+    <p>No NSFW, illegal, pirated or malicious content. Malware and suspicious files are forbidden.</p></div>
+
+    <div class="section"><h2>4. Cheats & Hacking</h2>
+    <p>Cheats may be discussed for educational purposes only. Selling, advertising, scamming or sharing real hacking tools is forbidden.</p></div>
+
+    <div class="section"><h2>5. VPN & Security</h2>
+    <p>VPN/Proxy allowed only if not used to evade punishments. Alt accounts result in a permanent ban.</p></div>
+
+    <div class="section"><h2>6. Advertising & Scams</h2>
+    <p>Advertising without permission is forbidden. Scams and phishing result in instant permaban.</p></div>
+
+    <div class="section"><h2>7. Administration</h2>
+    <p>Staff decisions are final. Punishments include warnings, mute, kick, temporary or permanent bans.</p></div>
+
+    <div class="section"><h2>8. Legal Disclaimer</h2>
+    <p>The server administration is not responsible for damages, bans, losses or consequences caused by tools, cheats or links shared by users.</p></div>
+</div>
+
+<!-- BR -->
+<div id="br" class="hidden">
+    <div class="section"><h2>1. Geral</h2>
+    <p>Ao entrar no servidor, você concorda com estas regras. Elas se aplicam a todos os membros.</p></div>
+
+    <div class="section"><h2>2. Comportamento</h2>
+    <p>Respeite todos. Ofensas, spam, trolling, discurso de ódio e abuso de canais são proibidos.</p></div>
+
+    <div class="section"><h2>3. Conteúdo</h2>
+    <p>Conteúdo NSFW, ilegal, pirata ou malicioso é proibido.</p></div>
+
+    <div class="section"><h2>4. Cheats e Hacking</h2>
+    <p>Cheats apenas para fins educacionais. Venda, golpes ou ferramentas reais de hacking são proibidas.</p></div>
+
+    <div class="section"><h2>5. VPN e Segurança</h2>
+    <p>VPN/Proxy permitido apenas se não burlar punições. Contas alternativas resultam em banimento permanente.</p></div>
+
+    <div class="section"><h2>6. Divulgação e Golpes</h2>
+    <p>Divulgação sem permissão é proibida. Golpes e phishing resultam em permaban.</p></div>
+
+    <div class="section"><h2>7. Administração</h2>
+    <p>Decisões da equipe são finais. Punições incluem aviso, mute, kick ou ban.</p></div>
+
+    <div class="section"><h2>8. Aviso Legal</h2>
+    <p>A administração não se responsabiliza por danos, perdas ou punições causadas por conteúdos compartilhados por usuários.</p></div>
+</div>
+
+<div class="accept-box" id="acceptBox">
+    <p><strong>You must accept the rules to continue.</strong></p>
+    <button onclick="acceptRules()">✅ Accept Rules</button>
+</div>
+
+<div class="accept-box hidden" id="acceptedBox">
+    <p class="accepted">✔ Rules accepted. Thank you.</p>
+</div>
+
+<footer>
+    © Discord Server • Rules • Privacy • Disclaimer
+</footer>
+
+</div>
+
+<script>
+function setLang(lang){
+    localStorage.setItem("lang", lang);
+    document.getElementById("en").classList.add("hidden");
+    document.getElementById("br").classList.add("hidden");
+    document.getElementById(lang).classList.remove("hidden");
+}
+
+function acceptRules(){
+    localStorage.setItem("rulesAccepted", "yes");
+    document.getElementById("acceptBox").classList.add("hidden");
+    document.getElementById("acceptedBox").classList.remove("hidden");
+}
+
+(function(){
+    const savedLang = localStorage.getItem("lang");
+    const browserLang = navigator.language.startsWith("pt") ? "br" : "en";
+    setLang(savedLang || browserLang);
+
+    if(localStorage.getItem("rulesAccepted") === "yes"){
+        document.getElementById("acceptBox").classList.add("hidden");
+        document.getElementById("acceptedBox").classList.remove("hidden");
+    }
+})();
+</script>
+
+</body>
+</html>
